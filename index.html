@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open When Letters</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .letter-category {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .letter-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .category-description {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .popup-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .close-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #ff5252;
+        }
+
+        .affirmation-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #444;
+            text-align: center;
+            font-style: italic;
+            margin: 20px 0;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+            transition: transform 0.3s ease;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .letter-count {
+            text-align: center;
+            margin-top: 15px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💌 Open When Letters 💌</h1>
+        
+        <div class="letters-grid">
+            <div class="letter-category" onclick="openCategory('bored')">
+                <div class="category-title">Open When You're Bored</div>
+                <div class="category-description">For those moments when you need a spark of inspiration and positivity</div>
+            </div>
+            
+            <div class="letter-category" onclick="openCategory('sad')">
+                <div class="category-title">Open When You're Sad</div>
+                <div class="category-description">Gentle reminders of your strength and the love that surrounds you</div>
+            </div>
+            
+            <div class="letter-category" onclick="openCategory('mad')">
+                <div class="category-title">Open When You're Mad</div>
+                <div class="category-description">Calming words to help you find peace and perspective</div>
+            </div>
+            
+            <div class="letter-category" onclick="openCategory('tired')">
+                <div class="category-title">Open When You're Tired</div>
+                <div class="category-description">Soothing affirmations to restore your energy and spirit</div>
+            </div>
+            
+            <div class="letter-category" onclick="openCategory('stressed')">
+                <div class="category-title">Open When You're Stressed</div>
+                <div class="category-description">Gentle reminders to breathe and trust in your resilience</div>
+            </div>
+            
+            <div class="letter-category" onclick="openCategory('anxious')">
+                <div class="category-title">Open When You're Anxious</div>
+                <div class="category-description">Grounding words to bring you back to the present moment</div>
+            </div>
+            
+            <div class="letter-category" onclick="openCategory('happy')">
+                <div class="category-title">Open When You're Happy</div>
+                <div class="category-description">Celebrating your joy and amplifying your positive energy</div>
+            </div>
+            
+            <div class="letter-category" onclick="openCategory('lonely')">
+                <div class="category-title">Open When You're Lonely</div>
+                <div class="category-description">Reminders that you are loved, valued, and never truly alone</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup-overlay" id="popup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <div class="popup-title" id="popup-title">Open When...</div>
+                <button class="close-btn" onclick="closePopup()">&times;</button>
+            </div>
+            <div class="affirmation-text" id="affirmation-text"></div>
+            <div class="letter-count" id="letter-count"></div>
+            <button class="next-btn" onclick="nextAffirmation()">Next Letter 💌</button>
+        </div>
+    </div>
+
+    <script>
+        const affirmations = {
+            bored: [
+                "You are a universe of possibilities waiting to unfold.",
+                "Your creativity is boundless and beautiful.",
+                "This moment of stillness is preparing you for something amazing.",
+                "You have the power to turn ordinary moments into extraordinary memories.",
+                "Your curiosity is a gift that makes the world more interesting.",
+                "You are exactly where you need to be right now.",
+                "Your potential is infinite and inspiring.",
+                "This quiet time is your mind's way of recharging for greatness.",
+                "You bring unique light to everything you touch.",
+                "Your imagination is a doorway to endless adventures.",
+                "You are worthy of excitement and joy.",
+                "Your presence makes the world a more interesting place.",
+                "This moment holds the seeds of your next great idea.",
+                "You have survived every boring moment before this one.",
+                "Your spirit is too vibrant to stay still for long.",
+                "You are a creator, a dreamer, a force of nature.",
+                "This pause is just the universe giving you time to breathe.",
+                "Your energy is about to shift in the most beautiful way.",
+                "You are capable of finding magic in the mundane.",
+                "Your boredom is temporary, but your brilliance is eternal.",
+                "You attract interesting experiences effortlessly.",
+                "Your mind is preparing for its next breakthrough.",
+                "You are a storyteller, and your story is just beginning.",
+                "This stillness is teaching you to appreciate movement.",
+                "You have the power to create your own entertainment.",
+                "Your soul knows exactly what it needs right now.",
+                "You are a work of art in progress.",
+                "This moment is a blank canvas waiting for your touch.",
+                "Your inspiration is closer than you think.",
+                "You are allowed to rest before your next adventure.",
+                "Your thoughts are seeds that will bloom into action.",
+                "You bring wonder to the world just by being in it.",
+                "This quiet time is your cocoon before transformation.",
+                "You are a magnet for interesting opportunities.",
+                "Your boredom is just excitement waiting to be discovered.",
+                "You have the ability to turn any moment into an adventure.",
+                "Your creativity flows through you like a river.",
+                "This pause is your power gathering for the next leap.",
+                "You are a spark of divine curiosity in the universe.",
+                "Your next great idea is forming in this very moment.",
+                "You are too dynamic to stay bored for long.",
+                "Your spirit is preparing for something wonderful.",
+                "This stillness is the calm before your storm of creativity.",
+                "You have unlimited access to joy and inspiration.",
+                "Your uniqueness makes even boring moments special.",
+                "You are a catalyst for fun and excitement wherever you go.",
+                "This moment is pregnant with possibilities.",
+                "Your energy is like a fountain that never runs dry.",
+                "You are a lighthouse of creativity in a sea of routine.",
+                "Your next smile is going to change everything.",
+                "You carry the antidote to boredom within your heart.",
+                "This quiet time is your soul's way of saying 'get ready'.",
+                "You are a miracle looking for its next expression.",
+                "Your presence turns ordinary into extraordinary.",
+                "This moment is just taking a breath before the magic begins.",
+                "You are a creator of moments worth remembering.",
+                "Your intuition knows the perfect next step.",
+                "You are too magnificent to stay in this energy for long.",
+                "This pause is the universe's way of highlighting your options.",
+                "You have the power to shift your reality in an instant.",
+                "Your next laugh is waiting just around the corner.",
+                "You are a walking invitation to wonder and joy.",
+                "This stillness is just silence before your symphony.",
+                "You attract exactly what you need, exactly when you need it.",
+                "Your spirit is too wild to be tamed by boredom.",
+                "This moment is a launching pad for your next adventure.",
+                "You are a force of nature disguised as a human being.",
+                "Your creativity is an unstoppable force of beauty.",
+                "This pause is your power button being recharged.",
+                "You are a walking miracle with unlimited potential.",
+                "Your next inspired action is forming right now.",
+                "You bring excitement to life just by existing.",
+                "This quiet moment is the universe giving you a gift.",
+                "You are a magnet for magical experiences.",
+                "Your boredom is just creativity in disguise.",
+                "You have the ability to make any moment memorable.",
+                "Your spirit is too bright to be dimmed by routine.",
+                "This stillness is preparing you for your next breakthrough.",
+                "You are a fountain of endless possibilities.",
+                "Your next great moment is closer than you think.",
+                "You bring color to a black and white world.",
+                "This pause is just the universe taking a deep breath with you.",
+                "You are a creator of joy, wonder, and beautiful experiences.",
+                "Your energy is about to shift in the most amazing way.",
+                "You carry the solution to boredom in your very being.",
+                "This moment is a chrysalis for your next transformation.",
+                "You are a spark of infinite creativity and joy.",
+                "Your next adventure is already calling your name."
+            ],
+            sad: [
+                "Your tears water the garden of your growth.",
+                "You are not broken; you are breaking open to let more light in.",
+                "This pain you feel is proof of your capacity to love deeply.",
+                "Your sadness is valid, and you are allowed to feel it fully.",
+                "You have survived 100% of your worst days so far.",
+                "Your heart is not weak for breaking; it's strong for feeling.",
+                "This darkness is temporary, but your light is eternal.",
+                "You are loved more than you know, even in this moment.",
+                "Your sensitivity is a superpower, not a weakness.",
+                "This storm in your heart will pass, leaving you stronger.",
+                "You are allowed to not be okay right now.",
+                "Your worth isn't diminished by your struggles.",
+                "This sadness is shaping you into someone more compassionate.",
+                "You are holding space for healing with such grace.",
+                "Your tears are prayers your heart is whispering to the universe.",
+                "You are not alone, even when it feels like you are.",
+                "This feeling is temporary, but your strength is permanent.",
+                "You are worthy of comfort, kindness, and gentle care.",
+                "Your sadness doesn't define you; your resilience does.",
+                "This is your heart's way of making room for more joy.",
+                "You are braver than you believe and stronger than you feel.",
+                "Your pain is valid, and your healing is sacred.",
+                "This too shall pass, and you will rise again.",
+                "You are allowed to grieve what you've lost.",
+                "Your heart knows how to heal itself; trust the process.",
+                "You are wrapped in invisible arms of love right now.",
+                "This sadness is temporary rent in your joy, not a permanent residence.",
+                "You have overcome darkness before, and you will again.",
+                "Your tears are washing away what no longer serves you.",
+                "You are not your sadness; you are the one experiencing it.",
+                "This pain is transforming you into someone even more beautiful.",
+                "You are allowed to feel lost sometimes; it helps you appreciate being found.",
+                "Your heart is not damaged; it's expanding its capacity for love.",
+                "This difficult time is writing a story of your incredible strength.",
+                "You are worthy of the same compassion you show others.",
+                "Your sadness is a teacher, showing you what matters most.",
+                "This feeling will lift, like fog giving way to sunshine.",
+                "You are not falling apart; you're falling together in new ways.",
+                "Your vulnerability is courage wearing a different face.",
+                "This darkness is making space for a brighter tomorrow.",
+                "You are held by love, even when you can't feel it.",
+                "Your sadness honors the depth of your caring heart.",
+                "This is not your end; it's your transformation beginning.",
+                "You are allowed to rest in your sadness without judgment.",
+                "Your heart is healing even when it doesn't feel like it.",
+                "This pain is temporary, but your resilience is lasting.",
+                "You are more than your current circumstances.",
+                "Your tears are evidence of your beautiful, feeling heart.",
+                "This sadness is not a sign of weakness; it's a sign of depth.",
+                "You will emerge from this stronger and more compassionate.",
+                "Your heart is not broken; it's broken open to more love.",
+                "This difficult time is part of your hero's journey.",
+                "You are allowed to be imperfect and struggling and still be worthy.",
+                "Your sadness is temporary weather in the sky of your soul.",
+                "This pain is polishing the diamond of your spirit.",
+                "You are not drowning; you're learning to swim in deeper waters.",
+                "Your tears water the seeds of your future happiness.",
+                "This sadness will pass like all the others before it.",
+                "You are held in a web of love that you can't always see.",
+                "Your heart is not weak; it's wonderfully tender and strong.",
+                "This darkness is the cocoon for your next transformation.",
+                "You are allowed to be gentle with yourself during hard times.",
+                "Your sadness is not a life sentence; it's a temporary visitor.",
+                "This pain is teaching you things that joy never could.",
+                "You are not alone in this feeling, even when it seems like you are.",
+                "Your heart is expanding its capacity for both sorrow and joy.",
+                "This difficult time is temporary, but your strength is permanent.",
+                "You are worthy of all the love and comfort you need.",
+                "Your tears are not a sign of giving up; they're a sign of feeling deeply.",
+                "This sadness is not your identity; it's just your current experience.",
+                "You have weathered storms before and emerged more beautiful.",
+                "Your heart knows how to heal; it just needs time and tenderness.",
+                "This pain is not punishment; it's part of your growth process.",
+                "You are allowed to feel sad and still be grateful for life.",
+                "Your sadness is a bridge to deeper empathy and connection.",
+                "This feeling will pass, leaving wisdom in its wake.",
+                "You are not broken beyond repair; you are beautifully human.",
+                "Your tears are sacred and your pain has purpose.",
+                "This darkness is temporary, but the light within you is eternal.",
+                "You are strong enough to feel this deeply and still keep going.",
+                "Your sadness doesn't make you weak; it makes you real.",
+                "This too is part of your beautiful, complicated, worthy human experience.",
+                "You will smile again, and it will be even more precious because of this."
+            ],
+            mad: [
+                "Your anger is information about what you value most.",
+                "You are allowed to feel angry and still be a good person.",
+                "This fire in your chest can be transformed into fuel for positive change.",
+                "Your anger shows you have boundaries, and boundaries are healthy.",
+                "You have the power to choose how you express this energy.",
+                "This feeling is temporary, but your wisdom is growing.",
+                "Your anger is valid, and you can channel it constructively.",
+                "You are not defined by this moment of intensity.",
+                "This passion within you can be redirected toward something beautiful.",
+                "You have survived your anger before, and you will again.",
+                "Your feelings are messengers; listen to what they're trying to tell you.",
+                "You can be angry and still choose love.",
+                "This energy is asking you to stand up for what matters to you.",
+                "Your anger is not inherently bad; it's how you use it that matters.",
+                "You have the strength to feel this fully and still act with wisdom.",
+                "This intensity will pass, leaving you with clarity.",
+                "Your anger shows you care deeply about justice and fairness.",
+                "You can acknowledge this feeling without being controlled by it.",
+                "This fire within you can forge something stronger and better.",
+                "You are more than this momentary emotion.",
+                "Your anger is trying to protect something precious within you.",
+                "You have the wisdom to pause between feeling and acting.",
+                "This energy can be transformed into powerful, positive action.",
+                "Your feelings don't control you; you have the power to choose your response.",
+                "This anger is showing you where your healing needs to happen.",
+                "You can be furious and still be loving.",
+                "Your anger has something important to teach you about yourself.",
+                "You have the courage to feel this deeply and still choose kindness.",
+                "This intensity is temporary, but your growth is permanent.",
+                "Your anger is not wrong; it's information about your values.",
+                "You can channel this passionate energy into something constructive.",
+                "Your feelings are valid, and your response can be powerful and peaceful.",
+                "This fire in your heart can light the way to positive change.",
+                "You are strong enough to hold this feeling without it consuming you.",
+                "Your anger shows you have strong convictions, and that's admirable.",
+                "You can be angry at the situation and still love the people involved.",
+                "This energy is asking you to advocate for yourself or others.",
+                "Your anger is not a character flaw; it's a natural human emotion.",
+                "You have the power to transform this fire into light.",
+                "This feeling is pointing you toward what needs to change.",
+                "Your anger shows you haven't given up on what's right and good.",
+                "You can feel this fully and still respond with your highest self.",
+                "This intensity will settle, leaving you with powerful insight.",
+                "Your anger is not punishment; it's passion seeking direction.",
+                "You have the wisdom to honor this feeling while choosing your actions carefully.",
+                "This fire within you can burn away what no longer serves you.",
+                "Your anger shows you're alive, engaged, and caring about your world.",
+                "You can be righteously angry and still act with compassion.",
+                "This energy is fuel for the changes you want to see.",
+                "Your feelings are temporary visitors; you are the permanent resident of your soul.",
+                "This anger is information about your boundaries and values.",
+                "You have the strength to feel this and still choose love over hatred.",
+                "Your anger can be a catalyst for justice and positive transformation.",
+                "You are not at the mercy of this emotion; you have choices.",
+                "This fire is showing you what you're passionate about protecting.",
+                "Your anger is not inherently destructive; it can be creative and healing.",
+                "You can acknowledge this feeling without letting it drive your decisions.",
+                "This intensity shows you care deeply, and that caring is beautiful.",
+                "Your anger is asking you to stand up for yourself or others.",
+                "You have the power to use this energy to build rather than destroy.",
+                "This feeling will pass, but the strength you gain from handling it wisely will remain.",
+                "Your anger shows you haven't become numb to injustice or mistreatment.",
+                "You can be angry and still be the person you want to be.",
+                "This fire within you is sacred energy that can create positive change.",
+                "Your feelings don't make you bad; they make you human and alive.",
+                "This anger is temporary, but your capacity for growth is unlimited.",
+                "You have the wisdom to channel this passion into something meaningful.",
+                "Your anger shows you have standards and values worth defending.",
+                "You can feel this intensity and still choose responses that align with your values.",
+                "This energy is asking you to take action in service of what you love.",
+                "Your anger is not your enemy; it's information about what matters to you.",
+                "You have the strength to transform this fire into a force for good.",
+                "This feeling will subside, leaving you with greater wisdom and clarity.",
+                "Your anger shows you're engaged with life and haven't given up on making things better.",
+                "You can honor this emotion while choosing to respond with your highest wisdom.",
+                "This intensity is temporary, but your ability to grow from it is permanent.",
+                "Your anger can be a teacher, showing you what needs your attention and energy.",
+                "You have the power to feel deeply and still act with kindness and wisdom."
+            ],
+            tired: [
+                "Your tiredness is not a weakness; it's your body asking for what it needs.",
+                "Rest is not a luxury; it's a necessity for your beautiful soul.",
+                "You don't have to earn the right to be tired or to rest.",
+                "Your exhaustion is valid, even if others don't see your struggles.",
+                "You are allowed to move slowly and still be making progress.",
+                "Rest is productive; it's how you recharge for what's ahead.",
+                "Your body is wise and is telling you exactly what it needs right now.",
+                "You don't have to be 'on' all the time to be valuable.",
+                "Your worth is not measured by your productivity.",
+                "It's okay to be tired from fighting battles no one else can see.",
+                "Your energy will return; for now, let yourself be gentle.",
+                "You are allowed to say no to preserve your precious energy.",
+                "Rest is not giving up; it's preparing for your next victory.",
+                "Your tiredness shows how hard you've been working and caring.",
+                "You deserve rest without guilt, explanation, or apology.",
+                "Your exhaustion is evidence of your strength, not your weakness.",
+                "Sleep and rest are gifts you can give yourself without earning them.",
+                "You are allowed to be human and have limits.",
+                "Your tired heart is still beautiful and worthy of love.",
+                "Rest is how you honor the vessel that carries your dreams.",
+                "You don't have to push through every moment of tiredness.",
+                "Your energy is precious; spend it wisely and rest freely.",
+                "It's okay to be tired from carrying invisible weights.",
+                "Your rest today prepares you for tomorrow's possibilities.",
+                "You are allowed to take up space and rest without justification.",
+                "Your tiredness doesn't make you lazy; it makes you human.",
+                "Rest is not selfish; it's necessary for your wellbeing.",
+                "You can be tired and still be proud of how far you've come.",
+                "Your body knows what it needs; trust its wisdom.",
+                "You don't have to run on empty to prove your worth.",
+                "Rest is a form of self-respect and self-preservation.",
+                "Your tiredness is temporary, but your strength is permanent.",
+                "You are allowed to rest before you're completely exhausted.",
+                "Your energy will renew itself when you give it permission to rest.",
+                "It's okay to move at your own pace, especially when you're tired.",
+                "Rest is not a sign of defeat; it's strategic renewal.",
+                "Your tired soul is still radiant and worthy of care.",
+                "You don't have to feel guilty for needing more rest than others.",
+                "Your exhaustion shows you've been giving your all.",
+                "Rest is how you invest in your future energy and joy.",
+                "You are allowed to be tired without having to fix it immediately.",
+                "Your need for rest is not a burden; it's natural and healthy.",
+                "Rest is how you show love and respect to yourself.",
+                "Your tiredness doesn't diminish your value or contributions.",
+                "You can rest and still be responsible and caring.",
+                "Your energy is not infinite, and that's perfectly okay.",
+                "Rest is preparation for the amazing things yet to come.",
+                "You are allowed to be tired from things others find easy.",
+                "Your exhaustion is information about your needs, not your failures.",
+                "Rest is how you nurture the seeds of your future dreams.",
+                "You don't have to earn rest; you deserve it simply for existing.",
+                "Your tiredness shows you've been living fully and giving deeply.",
+                "Rest is not procrastination; it's essential maintenance.",
+                "You are allowed to have tired days and still be successful.",
+                "Your energy will return stronger after proper rest and care.",
+                "Rest is how you honor the gift of your life and body.",
+                "You don't have to be endlessly energetic to be loveable.",
+                "Your tiredness doesn't make you weak; it makes you real.",
+                "Rest is a form of resistance against a world that demands constant productivity.",
+                "You are allowed to rest even when others are still going.",
+                "Your exhaustion is proof of your dedication and caring heart.",
+                "Rest is how you prepare for your next season of growth.",
+                "You don't have to push through tiredness to be worthy.",
+                "Your need for rest is as valid as any other human need.",
+                "Rest is how you refill your cup so you can pour into others.",
+                "You are allowed to be tired and still be enough, exactly as you are.",
+                "Your energy will naturally restore when you give yourself permission to rest.",
+                "Rest is not empty time; it's healing time for your mind, body, and spirit.",
+                "You don't have to justify your tiredness to anyone, including yourself.",
+                "Your exhaustion shows you've been carrying more than others realize.",
+                "Rest is how you prepare to show up as your best self tomorrow.",
+                "You are allowed to be tired without having to smile and pretend otherwise.",
+                "Your tiredness is temporary, but your strength and resilience are lasting.",
+                "Rest is a gift you give to your future self and everyone who loves you.",
+                "You don't have to be superhuman; being beautifully human is enough.",
+                "Your need for rest shows wisdom, not weakness.",
+                "Rest is how you honor all the hard work you've already done.",
+                "You are allowed to rest as much as your body and soul need.",
+                "Your tiredness doesn't define you; your compassion for yourself does.",
+                "Rest is how you prepare for all the wonderful moments still ahead."
+            ],
+            stressed: [
+                "You have survived every stressful moment up until now, and you will survive this one too.",
+                "This stress is temporary, but your resilience is permanent.",
+                "You don't have to carry all of this weight at once.",
+                "Breathe. You are exactly where you need to be right now.",
+                "Your stress shows how much you care, and that's beautiful.",
+                "You are allowed to take things one moment at a time.",
+                "This feeling will pass, leaving you stronger and wiser.",
+                "You don't have to have it all figured out right now.",
+                "Your stress doesn't define your capability or worth.",
+                "You are doing better than you think, even in this moment.",
+                "It's okay to ask for help when you're feeling overwhelmed.",
+                "You have overcome challenges before, and you can do it again.",
+                "Your worth is not measured by how well you handle stress.",
+                "You are allowed to feel overwhelmed and still be strong.",
+                "This pressure you feel is temporary, not permanent.",
+                "You don't have to be perfect to be worthy of peace.",
+                "Your stress is valid, and your need for relief is real.",
+                "You can only control what's in your power, and that's enough.",
+                "This moment of stress is not your whole story.",
+                "You are allowed to take breaks without feeling guilty.",
+                "Your nervous system is trying to protect you; be gentle with it.",
+                "You don't have to solve everything today.",
+                "This stress is information about what matters most to you.",
+                "You are stronger than you feel and braver than you believe.",
+                "You can feel stressed and still trust that things will work out.",
+                "This overwhelming feeling will settle into something manageable.",
+                "You don't have to carry everyone else's stress along with your own.",
+                "Your stress doesn't make you weak; it makes you human.",
+                "You are allowed to prioritize your peace over pleasing others.",
+                "This difficult time is shaping you into someone more resilient.",
+                "You don't have to handle stress the same way others do.",
+                "Your feelings are valid, even if they seem 'too much' to others.",
+                "You can be stressed and still be grateful for your life.",
+                "This pressure will ease when you give yourself permission to breathe.",
+                "You don't have to be 'on' all the time, even during stressful periods.",
+                "Your stress is not a reflection of your inadequacy.",
+                "You are allowed to change your mind about commitments when stressed.",
+                "This feeling of overwhelm will pass like all the others before it.",
+                "You don't have to justify your stress levels to anyone.",
+                "Your body and mind are doing their best to cope.",
+                "You can be stressed and still make good decisions.",
+                "This challenge is temporary, but your growth from it is lasting.",
+                "You don't have to have all the answers to move forward.",
+                "Your stress shows you're engaged with life and care about outcomes.",
+                "You are allowed to move slower when you're feeling overwhelmed.",
+                "This pressure you feel will transform into wisdom and strength.",
+                "You don't have to manage stress alone; support is available.",
+                "Your overwhelm is temporary, but your capacity to heal is permanent.",
+                "You can be stressed and still trust in your ability to figure things out.",
+                "This moment of intensity will settle into clarity.",
+                "You don't have to be grateful for stress, but you can be proud of your resilience.",
+                "Your stress doesn't negate all the good things in your life.",
+                "You are allowed to feel multiple emotions at once.",
+                "This pressure is not punishment; it's part of growth and change.",
+                "You don't have to handle stress gracefully to be worthy of love.",
+                "Your nervous energy can be channeled into positive action.",
+                "You can feel stressed and still be kind to yourself.",
+                "This overwhelm is temporary; your strength is everlasting.",
+                "You don't have to fix everything that's causing you stress.",
+                "Your stress is not a sign of failure; it's a sign of caring.",
+                "You are allowed to rest even when there's still work to do.",
+                "This feeling will shift when you give it space to breathe.",
+                "You don't have to carry tomorrow's worries in today's heart.",
+                "Your stress response is your body trying to help you survive.",
+                "You can be overwhelmed and still trust the process of life.",
+                "This pressure will ease as you take it one step at a time.",
+                "You don't have to manage stress perfectly to be doing well.",
+                "Your overwhelm shows how much responsibility you're willing to take on.",
+                "You are allowed to simplify when life feels too complicated.",
+                "This stress is not a life sentence; it's a temporary experience.",
+                "You don't have to prove your strength by never asking for help.",
+                "Your ability to feel stress deeply shows your capacity to care deeply.",
+                "You can be stressed and still believe that good things are coming.",
+                "This moment of overwhelm will pass, leaving you with greater wisdom.",
+                "You are more resilient than your current stress levels suggest."
+            ],
+            anxious: [
+                "Your anxiety is not a prediction of the future; it's just a feeling in this moment.",
+                "You are safe right now, in this present moment.",
+                "Your anxious mind is trying to protect you, even if it doesn't feel helpful.",
+                "This feeling will pass, just like all the anxious moments before it.",
+                "You don't have to believe every thought that creates anxiety.",
+                "Your worth is not determined by how anxious you feel.",
+                "You have survived 100% of your anxious moments so far.",
+                "Breathe. Your breath is always available to anchor you to now.",
+                "Your anxiety doesn't define you; your courage in facing it does.",
+                "You are allowed to feel anxious and still be brave.",
+                "This nervousness is temporary, but your strength is lasting.",
+                "You don't have to control every outcome to be okay.",
+                "Your anxiety shows how much you care about your life and future.",
+                "You are stronger than your anxiety, even when it doesn't feel that way.",
+                "This worried feeling will settle when you ground yourself in the present.",
+                "You don't have to figure out every 'what if' scenario.",
+                "Your anxious thoughts are not facts; they're just thoughts.",
+                "You can feel nervous and still trust that you'll handle whatever comes.",
+                "This anxiety is not permanent; it's a passing weather pattern in your mind.",
+                "You are allowed to take things slowly when anxiety is present.",
+                "Your nervous system is doing its best to keep you safe.",
+                "You don't have to be perfect to be worthy of peace and calm.",
+                "This anxious energy can be transformed into excitement and possibility.",
+                "You can acknowledge your anxiety without letting it control your choices.",
+                "Your feelings are temporary visitors; you are the permanent resident.",
+                "You don't have to have certainty about the future to move forward.",
+                "This nervousness shows you're about to step outside your comfort zone.",
+                "You can be anxious and still trust in your ability to cope.",
+                "Your anxiety doesn't make you weak; it makes you sensitively strong.",
+                "This worried feeling will pass like clouds moving across the sky.",
+                "You don't have to eliminate anxiety to live a full and meaningful life.",
+                "Your anxious mind is creative, even if it's creating worst-case scenarios.",
+                "You can feel nervous and still take the next right step.",
+                "This anxiety is not evidence that something bad will happen.",
+                "You are allowed to feel anxious without judging yourself for it.",
+                "Your worried thoughts are not commands you have to obey.",
+                "You can be anxious and still believe in good outcomes.",
+                "This nervousness will transform into calm when you breathe through it.",
+                "You don't have to understand why you're anxious to work through it.",
+                "Your anxiety shows you have an active, caring, protective mind.",
+                "You can feel worried and still trust in your resilience.",
+                "This anxious moment is not your whole story or your final destination.",
+                "You are allowed to seek support when anxiety feels overwhelming.",
+                "Your nervous energy can be channeled into positive action.",
+                "You can be anxious and still make good decisions.",
+                "This feeling will pass, leaving you with greater self-knowledge.",
+                "You don't have to be fearless to be brave and move forward.",
+                "Your anxiety doesn't predict failure; it shows you care about success.",
+                "You can feel nervous and still trust the process of your life.",
+                "This worried state is temporary; your capacity for calm is permanent.",
+                "You are allowed to feel anxious and still be proud of your progress.",
+                "Your anxious thoughts are not the truth; they're just possibilities your mind is exploring.",
+                "You can be worried and still believe that you're exactly where you need to be.",
+                "This nervousness will settle as you practice being present.",
+                "You don't have to have all your anxiety figured out to live fully.",
+                "Your anxious feelings are information, not instructions.",
+                "You can feel nervous and still trust that you're capable and strong.",
+                "This anxiety is not a character flaw; it's a very human experience.",
+                "You are allowed to feel anxious without having to fix it immediately.",
+                "Your worried mind shows how much you want things to go well.",
+                "You can be anxious and still grateful for the life you're living.",
+                "This nervous energy will transform when you give it space to breathe.",
+                "You don't have to be calm all the time to be worthy of love.",
+                "Your anxiety doesn't make you broken; it makes you beautifully human.",
+                "You can feel worried and still trust that everything will work out as it should.",
+                "This anxious moment is preparing you for greater peace ahead.",
+                "You are allowed to be anxious and still believe in your bright future.",
+                "Your nervous thoughts are just thoughts; you get to choose which ones to follow.",
+                "You can be anxious and still know that you are loved and supported.",
+                "This worried feeling will pass, leaving you with greater wisdom and strength.",
+                "You don't have to conquer anxiety to live a beautiful, meaningful life.",
+                "Your anxious heart is still a loving, worthy, beautiful heart.",
+                "You can feel nervous and still trust that you're going to be okay.",
+                "This anxiety is temporary, but your courage in facing it is inspiring and real."
+            ],
+            happy: [
+                "Your joy is a gift to the world and deserves to be celebrated fully.",
+                "You are allowed to be happy without feeling guilty about it.",
+                "This happiness you feel is evidence of your capacity for wonder and gratitude.",
+                "Your joy doesn't need to be justified or explained to anyone.",
+                "This moment of happiness is exactly what your soul needed.",
+                "Your smile has the power to light up the world around you.",
+                "You deserve every moment of happiness that flows through your heart.",
+                "This joy you're experiencing is proof that life is full of beautiful surprises.",
+                "Your happiness is not selfish; it's a contribution to the collective joy of humanity.",
+                "This feeling of contentment is your natural state shining through.",
+                "Your joy is contagious and inspiring to everyone around you.",
+                "You are allowed to feel this happy even when others around you are struggling.",
+                "This happiness is a celebration of all the hard work your heart has done to heal.",
+                "Your capacity for joy shows the strength and resilience of your spirit.",
+                "This moment of bliss is a reminder of how beautiful life can be.",
+                "Your happiness doesn't diminish when shared; it multiplies and grows.",
+                "This joy you feel is your soul dancing with the music of the universe.",
+                "You are allowed to bask in this happiness without worrying about when it will end.",
+                "Your laughter is medicine for your soul and music to the world.",
+                "This happiness is not temporary luck; it's the natural result of your open heart.",
+                "Your joy is a form of gratitude in motion, celebrating the gift of being alive.",
+                "This feeling of elation is your spirit recognizing its own magnificence.",
+                "Your happiness is a lighthouse, guiding others toward their own joy.",
+                "This moment of pure joy is what you've been working toward all along.",
+                "Your smile is a revolution against despair and a victory for hope.",
+                "This happiness flowing through you is your birthright and natural inheritance.",
+                "Your joy is not an accident; it's the result of your courage to remain open to life.",
+                "This feeling of contentment is your soul saying 'yes' to existence.",
+                "Your happiness is a form of activism, proving that joy is possible in this world.",
+                "This moment of pure bliss is your heart recognizing home within itself.",
+                "Your joy is a celebration of every struggle you've overcome to get here.",
+                "This happiness you feel is your energy aligning with the frequency of love.",
+                "Your laughter is your soul's way of applauding the beautiful absurdity of life.",
+                "This joy is not fleeting; it's building your capacity for future happiness.",
+                "Your happiness is a gift you give to everyone who witnesses your light.",
+                "This feeling of pure joy is your spirit remembering what it came here for.",
+                "Your smile is proof that beauty and goodness still exist in abundance.",
+                "This happiness is your reward for choosing hope over cynicism.",
+                "Your joy is a form of prayer, thanking the universe for this precious life.",
+                "This moment of elation is your soul celebrating its freedom to feel fully.",
+                "Your happiness doesn't need a reason; it's reason enough all by itself.",
+                "This joy flowing through you is your authentic self shining at full brightness.",
+                "Your laughter is your heart's way of singing its favorite song.",
+                "This happiness is not just a feeling; it's a state of being you're cultivating.",
+                "Your joy is a magnet, attracting more reasons to be happy into your life.",
+                "This feeling of contentment is your soul recognizing perfect synchronicity.",
+                "Your happiness is a rebellion against everything that tries to dim your light.",
+                "This joy you're experiencing is your energy in perfect harmony with life.",
+                "Your smile is a sunrise that brings light to everyone in your orbit.",
+                "This happiness is not dependent on external circumstances; it flows from within.",
+                "Your joy is evidence that you have successfully chosen love over fear.",
+                "This feeling of elation is your spirit celebrating its unlimited potential.",
+                "Your happiness is a form of courage, daring to feel good in an uncertain world.",
+                "This joy is your soul's way of saying 'thank you' for this human experience.",
+                "Your laughter is your heart's applause for the comedy and beauty of existence.",
+                "This happiness you feel is your energy dancing with the rhythm of the universe.",
+                "Your joy is not naive; it's wise, choosing to focus on what's beautiful and possible.",
+                "This moment of pure contentment is your soul recognizing its connection to everything.",
+                "Your happiness is a victory song celebrating your resilience and open heart.",
+                "This joy flowing through you is your authentic power expressing itself freely.",
+                "Your smile is a love letter you're writing to the world with your whole being.",
+                "This happiness is your soul's way of honoring all the love you've given and received.",
+                "Your joy is a living prayer of gratitude for the miracle of your existence.",
+                "This feeling of elation is your spirit celebrating its capacity for infinite expansion.",
+                "Your happiness is not an escape from reality; it's the most real thing about you.",
+                "This joy you're experiencing is your energy aligned with its highest frequency.",
+                "Your laughter is your soul's way of celebrating the beautiful mystery of being alive.",
+                "This happiness is your birthright, and you're finally claiming it fully.",
+                "Your joy is a beacon of hope, showing others what's possible when we choose love.",
+                "This feeling of contentment is your soul's way of saying 'I am home in myself.'",
+                "Your happiness is a gift you give to your future self with every moment you fully enjoy.",
+                "This joy flowing through you is proof that your heart knows how to heal and flourish.",
+                "Your smile is your soul's signature, uniquely yours and beautiful beyond measure.",
+                "This happiness you feel is your spirit celebrating its freedom to experience wonder.",
+                "Your joy is not temporary; it's teaching your heart its natural language of love."
+            ],
+            lonely: [
+                "You are never truly alone; you carry within you everyone who has ever loved you.",
+                "Your loneliness doesn't reflect your worth; it reflects your capacity for connection.",
+                "This feeling of isolation is temporary, but your inherent connectedness is eternal.",
+                "You are surrounded by love, even when you cannot feel its presence.",
+                "Your loneliness shows how much you value relationships and belonging.",
+                "You are worthy of deep, meaningful connections exactly as you are.",
+                "This solitude can be transformed into a beautiful relationship with yourself.",
+                "You are not forgotten by the universe; you are held in its infinite embrace.",
+                "Your loneliness doesn't mean you're unlikeable; it means you're human.",
+                "This feeling of separation is an illusion; you are connected to all of life.",
+                "You have survived every lonely moment before this one, and you will survive this too.",
+                "Your loneliness is not a life sentence; it's a temporary experience.",
+                "You are loved by people you haven't even met yet.",
+                "This feeling of isolation will pass, leaving you more open to connection.",
+                "You are not alone in feeling alone; loneliness is part of the human experience.",
+                "Your heart's desire for connection shows its beautiful capacity for love.",
+                "You are worthy of companionship, understanding, and deep friendship.",
+                "This loneliness is not evidence of your inadequacy; it's evidence of your humanity.",
+                "You carry the love of everyone who has ever cared about you within your heart.",
+                "Your solitude can be a gateway to discovering the incredible person you are.",
+                "You are not isolated; you are connected to the vast web of existence.",
+                "This feeling of loneliness will give way to appreciation for the connections you do have.",
+                "You are deserving of love, friendship, and belonging in this world.",
+                "Your loneliness doesn't define your social worth or your lovability.",
+                "This moment of solitude is preparing you for deeper, more authentic relationships.",
+                "You are not alone in your struggles; others have felt exactly what you're feeling.",
+                "Your loneliness shows you know what connection feels like and value it deeply.",
+                "You are surrounded by potential friendships and connections waiting to unfold.",
+                "This feeling of isolation is not permanent; it's a temporary state of being.",
+                "You are loved by the very essence of life itself, even when you feel most alone.",
+                "Your loneliness is not punishment; it's your heart calling for what it needs.",
+                "You have the power to transform solitude into self-discovery and growth.",
+                "This feeling will pass, leaving you more grateful for human connection.",
+                "You are not too much or too little for genuine friendship and love.",
+                "Your loneliness doesn't mean you're broken; it means you're beautifully human.",
+                "You are connected to every person who has ever felt lonely; you share this bond.",
+                "This solitude is teaching you to be your own best friend and companion.",
+                "You are worthy of being sought after, valued, and included by others.",
+                "Your loneliness is not a reflection of your social skills or personality.",
+                "This feeling of separation will dissolve when you remember your inherent connection to all.",
+                "You are not alone; you are in the company of your own magnificent spirit.",
+                "Your loneliness shows you have a big heart with room for many relationships.",
+                "You are deserving of people who see, understand, and appreciate your uniqueness.",
+                "This moment of solitude is not emptiness; it's space for love to enter.",
+                "You are not forgotten; you are being prepared for the connections meant for you.",
+                "Your loneliness doesn't make you a burden; it makes you someone who values closeness.",
+                "You are surrounded by the invisible threads that connect you to all of humanity.",
+                "This feeling of isolation will transform into gratitude for your capacity to love.",
+                "You are not alone in your loneliness; it's a bridge that connects you to others.",
+                "Your heart's longing for connection is beautiful and completely natural.",
+                "You are worthy of friendship that celebrates your authenticity and uniqueness.",
+                "This solitude is not rejection; it's preparation for the right connections.",
+                "You are loved by the moon that shines on you and the sun that warms you.",
+                "Your loneliness doesn't mean you're antisocial; it means you're selectively social.",
+                "You are connected to every lonely heart that has ever beat; you are in good company.",
+                "This feeling will pass, leaving you more appreciative of every form of connection.",
+                "You are not alone; you are held by the earth beneath your feet and the sky above your head.",
+                "Your loneliness is not a character flaw; it's a sign of your deep capacity for love.",
+                "You are surrounded by love in forms you may not recognize but that are always present.",
+                "This moment of solitude is your soul making space for the relationships you deserve.",
+                "You are not isolated; you are connected to the heartbeat of the universe itself.",
+                "Your loneliness shows you haven't given up on human connection, and that's beautiful.",
+                "You are worthy of being someone's favorite person to talk to and spend time with.",
+                "This feeling of separation is temporary; your capacity for connection is everlasting.",
+                "You are not alone; you are accompanied by your own resilient, loving spirit.",
+                "Your loneliness doesn't mean you're meant to be alone; it means you're meant for deep connection.",
+                "You are loved by life itself, which breathes through you and beats in your heart.",
+                "This solitude will end, but the strength you gain from it will serve you forever.",
+                "You are not forgotten; you are being held in the thoughts and hearts of those who care.",
+                "Your loneliness is not your fault; it's a temporary experience, not a permanent identity.",
+                "You are connected to everyone who has ever looked up at the same stars you see.",
+                "This feeling will pass, leaving you more open to receiving and giving love.",
+                "You are not alone; you are part of the eternal dance of souls seeking connection."
+            ]
+        };
+
+        let currentCategory = '';
+        let currentIndex = 0;
+        let shuffledAffirmations = [];
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function openCategory(category) {
+            currentCategory = category;
+            currentIndex = 0;
+            // Shuffle the affirmations for this category each time it's opened
+            shuffledAffirmations = shuffleArray(affirmations[category]);
+            const popup = document.getElementById('popup');
+            const title = document.getElementById('popup-title');
+            const affirmationText = document.getElementById('affirmation-text');
+            const letterCount = document.getElementById('letter-count');
+
+            const categoryTitles = {
+                bored: "Open When You're Bored",
+                sad: "Open When You're Sad",
+                mad: "Open When You're Mad",
+                tired: "Open When You're Tired",
+                stressed: "Open When You're Stressed",
+                anxious: "Open When You're Anxious",
+                happy: "Open When You're Happy",
+                lonely: "Open When You're Lonely"
+            };
+
+            title.textContent = categoryTitles[category];
+            showCurrentAffirmation();
+            popup.style.display = 'block';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+
+        function nextAffirmation() {
+            currentIndex = (currentIndex + 1) % shuffledAffirmations.length;
+            showCurrentAffirmation();
+        }
+
+        function showCurrentAffirmation() {
+            const affirmationText = document.getElementById('affirmation-text');
+            const letterCount = document.getElementById('letter-count');
+            
+            affirmationText.textContent = shuffledAffirmations[currentIndex];
+            letterCount.textContent = `Letter ${currentIndex + 1} of ${shuffledAffirmations.length}`;
+        }
+
+        // Close popup when clicking outside of it
+        document.getElementById('popup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+
+        // Close popup with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePopup();
+            }
+        });
+    </script>
+</body>
+</html>
